@@ -123,7 +123,7 @@ Videos
       .. image:: https://openusd.org/images/HumanFemale.png
          :target: dl_usdskel_examples.html
 
-Additional 资产
+补充资产
 #################
 
 | Animal Logic - `ALab Open Source Scene <https://animallogic.com/alab/>`__

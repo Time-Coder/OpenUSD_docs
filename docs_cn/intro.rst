@@ -13,7 +13,7 @@ USD 简介
 
 USD 提供了基础资产（例如模型）或动画的交换功能。但与其他交换包不同，USD 还能够将任意数量的资产组装和组织成虚拟布景、场景、镜头和世界，在应用程序之间传输它们，并使用单一、一致的 API 在单个场景图中对它们进行非破坏性编辑（作为*覆盖*）。USD 提供了一套:doc:`丰富的工具集 <toolset>`，用于读取、写入、编辑和快速预览 3D 几何体、着色、灯光、物理以及越来越多的其他图形相关领域。此外，由于 USD 的核心场景图和:ref:`组合引擎 <glossary:Composition>` 不依赖于任何特定领域，因此 USD 可以以可维护的方式扩展，以编码和组合其他领域的数据。
 
-具体来说，USD 是一个`开源项目 <https://github.com/PixarAnimationStudios/OpenUSD>`_，采用 `TOST 许可证 <https://openusd.org/license>`_ 发布。
+具体来说，USD 是一个 `开源项目 <https://github.com/PixarAnimationStudios/OpenUSD>`_，采用 `TOST 许可证 <https://openusd.org/license>`_ 发布。
 
 .. seealso::
   
@@ -45,13 +45,13 @@ USD 能做什么？
 USD 可以表示：
 ******************
 
-USD 将数据组织成:ref:`图元 <glossary:Prim>`（"primitive"的缩写）的分层命名空间。除了子图元外，每个图元还可以包含:ref:`属性 <glossary:Attribute>` 和:ref:`关系 <glossary:Relationship>`，统称为:ref:`特性 <glossary:Property>`。属性具有可以随时间变化的`类型化值 <api/_usd__page__datatypes.html>`_；关系是指向层次结构中其他对象的多目标"指针"，当引用导致命名空间更改时，USD 会自动重新映射目标。图元和特性还可以具有（非时间变化的）元数据。图元及其内容被组织成一种称为:ref:`层 <glossary:Layer>` 的文件抽象。
+USD 将数据组织成 :ref:`图元 <glossary:Prim>`（"primitive"的缩写）的分层命名空间。除了子图元外，每个图元还可以包含 :ref:`属性 <glossary:Attribute>` 和 :ref:`关系 <glossary:Relationship>`，统称为 :ref:`特性 <glossary:Property>`。属性具有可以随时间变化的 `类型化值 <api/_usd__page__datatypes.html>`_；关系是指向层次结构中其他对象的多目标"指针"，当引用导致命名空间更改时，USD 会自动重新映射目标。图元和特性还可以具有（非时间变化的）元数据。图元及其内容被组织成一种称为 :ref:`层 <glossary:Layer>` 的文件抽象。
 
 基于这种低级、通用的场景描述，USD 提供了一组模式，为常见的 3D 计算机图形概念建立标准编码和客户端 API，例如：
 
 几何体
       `UsdGeom 模式 <api/usd_geom_page_front.html>`_ 
-      定义了符合 `OpenSubdiv <https://graphics.pixar.com/opensubdiv/docs/intro.html>`_ 标准的网格、变换、曲线、点、NURBS 曲面片和几种内建实体。它还定义了：任意:ref:`图元变量 <glossary:Primvar>` 的概念，作为可以在几何表面上插值的属性；几何范围和聚合计算边界框；:ref:`裁剪可见性 <glossary:Visibility>`；以及一个称为:ref:`用途 <glossary:Purpose>` 的属性，它表达了一种（不可动画的）条件可见性，对于部署细节级别代理和引导非常有用。
+      定义了符合 `OpenSubdiv <https://graphics.pixar.com/opensubdiv/docs/intro.html>`_ 标准的网格、变换、曲线、点、NURBS 曲面片和几种内建实体。它还定义了：任意 :ref:`图元变量 <glossary:Primvar>` 的概念，作为可以在几何表面上插值的属性；几何范围和聚合计算边界框；:ref:`裁剪可见性 <glossary:Visibility>`；以及一个称为 :ref:`用途 <glossary:Purpose>` 的属性，它表达了一种（不可动画的）条件可见性，对于部署细节级别代理和引导非常有用。
 
 着色
       `UsdShade 模式 <api/usd_shade_page_front.html>`_
@@ -150,9 +150,9 @@ USD 及其模式生成工具应该适合编码绑定，以便在特定应用程�
 皮克斯的 USD 传承
 ========================
 
-USD 大致是皮克斯开发的第四代"组合场景描述"。在勉强完成`《玩具总动员》 <https://www.pixar.com/feature-films/toy-story>`_ 之后（其中每个镜头都由单个线性程序文件描述），皮克斯研发团队开始在其专有动画系统 *Marionette*（内部称为 Menv）的上下文中添加和发展引用、分层、编辑和变化的概念，从`《虫虫危机》 <https://www.pixar.com/feature-films/a-bugs-life>`_ 开始，并在接下来的十部故事片中继续进行。
+USD 大致是皮克斯开发的第四代"组合场景描述"。在勉强完成 `《玩具总动员》 <https://www.pixar.com/feature-films/toy-story>`_ 之后（其中每个镜头都由单个线性程序文件描述），皮克斯研发团队开始在其专有动画系统 *Marionette*（内部称为 Menv）的上下文中添加和发展引用、分层、编辑和变化的概念，从`《虫虫危机》 <https://www.pixar.com/feature-films/a-bugs-life>`_ 开始，并在接下来的十部故事片中继续进行。
 
-到 2004 年，很明显，尽管 Marionette 已经变得相当强大，但其有机演变的血统正成为持续稳定发展和我们利用多核系统等重要工具能力的障碍。工作室致力于从头设计和开发第二代动画系统，现在称为 *Presto*，首次用于`《勇敢传说》 <https://www.pixar.com/feature-films/brave>`_ 及之后的所有故事片。Presto 着手解决的 Marionette 问题之一是，其各种用于组合和覆盖 3D 场景描述的功能并不总是能有效一起使用，因为它们分布在三种不同的格式和"组合引擎"中。Presto 提供了第二代*统一*的场景描述，使得引用、覆盖、变化和其他操作能够在所有粒度上生效，从单个网格到整个模型，再到环境或镜头，以单一文本格式编码并用单一组合引擎评估。
+到 2004 年，很明显，尽管 Marionette 已经变得相当强大，但其有机演变的血统正成为持续稳定发展和我们利用多核系统等重要工具能力的障碍。工作室致力于从头设计和开发第二代动画系统，现在称为 *Presto*，首次用于 `《勇敢传说》 <https://www.pixar.com/feature-films/brave>`_ 及之后的所有故事片。Presto 着手解决的 Marionette 问题之一是，其各种用于组合和覆盖 3D 场景描述的功能并不总是能有效一起使用，因为它们分布在三种不同的格式和"组合引擎"中。Presto 提供了第二代*统一*的场景描述，使得引用、覆盖、变化和其他操作能够在所有粒度上生效，从单个网格到整个模型，再到环境或镜头，以单一文本格式编码并用单一组合引擎评估。
 
 然而，与此同时，皮克斯以及电影和特效行业的许多其他公司发现，从动画和绑定在渲染之前保持活动的管线过渡到动画和绑定被烘焙成包含动画姿势点和变换的高效"姿势缓存"的管线是有利的，这样灯光、特效和渲染可以减少访问数据的延迟（和内存占用）。因此，在 2008-2009 年，管线开发团队开始构建 *TidScene*，这是一个由二进制数据库（Berkeley DB）支持的几何模式，具有轻量级场景图作为创作和读取时间采样数据的机制。TidScene 的关键元素包括一个（当时）高性能 OpenGL 渲染插件，使得在所有管线应用程序中直接从 TidScene 进行预览渲染成为可能，以及开发了一个原生引用功能，该功能被用于（可能被滥用）实现分层、场景图"隔离"（即仅加载场景的一部分）、资产引用和一些变化支持。
 

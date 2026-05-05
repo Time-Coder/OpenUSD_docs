@@ -51,7 +51,7 @@
 
 #. 将球体的半径设置为 2。
 
-   由于几何范围不会自动重新计算，我们还必须更新球体的范围以反映其新大小。请参阅`此处的更多详细信息 <api/class_usd_geom_boundable.html#details>`_。
+   由于几何范围不会自动重新计算，我们还必须更新球体的范围以反映其新大小。请参阅 `此处的更多详细信息 <api/class_usd_geom_boundable.html#details>`_。
 
    .. code-block:: pycon
 

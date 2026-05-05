@@ -61,7 +61,7 @@ UsdShade 材质分配
 
        在 Katana 中尤其如此，其中检查材质以发现是否是您想要的材质的成本很高。
 
-其他系统（如 Katana、Houdini Material Style Sheets、MaterialX 和 Maya）允许将材质分配给*集合*，该集合标识应绑定到给定材质的 gprim（或 gprim 的祖先）。在 USD 中，集合由 :usdcpp:`UsdCollectionAPI` 模式中的*包含*和*排除*关系表示，并且在实例"外部"创作的关系完全可以 targeting 实例**内部**的图元，在这种情况下，USD 核心将轻松地将目标解析为"`实例代理图元 <api/_usd__page__scenegraph_instancing.html#Usd_ScenegraphInstancing_InstanceProxies>`_"。这意味着我们可以在实例上方/外部创建引用*单个实例*组成部分的集合，并将这些集合绑定到定义在实例内部或外部的材质。
+其他系统（如 Katana、Houdini Material Style Sheets、MaterialX 和 Maya）允许将材质分配给*集合*，该集合标识应绑定到给定材质的 gprim（或 gprim 的祖先）。在 USD 中，集合由 :usdcpp:`UsdCollectionAPI` 模式中的 *包含* 和 *排除* 关系表示，并且在实例"外部"创作的关系完全可以 targeting 实例 **内部** 的图元，在这种情况下，USD 核心将轻松地将目标解析为"`实例代理图元 <api/_usd__page__scenegraph_instancing.html#Usd_ScenegraphInstancing_InstanceProxies>`_"。这意味着我们可以在实例上方/外部创建引用 *单个实例* 组成部分的集合，并将这些集合绑定到定义在实例内部或外部的材质。
 
 在本文档中，我们提出了一种通过集合绑定材质的模型，着眼于高效评估并仅为您需要的心理/管线复杂性付费，同时提出了一个称为材质用途的新概念，其目标是使用户和渲染器更容易管理和发现与特定渲染任务相关的材质。
 
@@ -202,7 +202,7 @@ UsdShade 材质分配
 改进 2：材质用途
 ##############################
 
-这里提出的基本材质绑定方案，如果没有上一节中提出的 :usda:`bindMaterialAs` 改进，应该足以满足 USD 的许多用途，但即使是 TurboSquid 的 `StemCell <https://www.turbosquid.com/stemcell-3d-models>`_ 技术也打包了一组纹理，用于向 specular/gloss 信号馈送"用于 DCC 和离线渲染器"，以及另一组纹理，用于向 Metallic PBR 馈送"用于实时游戏引擎"。:bi:`完整`**渲染材质**和 :bi:`预览`**渲染材质**之间的这种区分在 VFX 行业中很常见。根据 Pixar 自己的经验，我们发现同时在一个场景中拥有完整和预览材质——以及*几何体与这些材质的绑定*——是可取的，应用程序能够在无需重新组合场景的情况下在它们之间切换。
+这里提出的基本材质绑定方案，如果没有上一节中提出的 :usda:`bindMaterialAs` 改进，应该足以满足 USD 的许多用途，但即使是 TurboSquid 的 `StemCell <https://www.turbosquid.com/stemcell-3d-models>`_ 技术也打包了一组纹理，用于向 specular/gloss 信号馈送"用于 DCC 和离线渲染器"，以及另一组纹理，用于向 Metallic PBR 馈送"用于实时游戏引擎"。:bi:`完整` **渲染材质** 和 :bi:`预览` **渲染材质** 之间的这种区分在 VFX 行业中很常见。根据 Pixar 自己的经验，我们发现同时在一个场景中拥有完整和预览材质——以及*几何体与这些材质的绑定*——是可取的，应用程序能够在无需重新组合场景的情况下在它们之间切换。
 
 在 Pixar 的管线中，"完整"着色是为 Renderman 消费而创作的，"预览"着色是为 Hydra 的 OpenGL "stream"后端消费而创作的——但不需要将完整或预览与特定渲染器关联；例如，我们应该能够生成使用预览材质的 Renderman 渲染。我们区分的概念不是哪个特定渲染器重要，而是给定渲染的目标或**用途**是什么，并根据该标准选择"用于着色特定 gprim 的一种材质"。因此，我们提议在我们的绑定模式和材质解析算法中引入**材质用途**的*可选*概念，可能的值包括：
 

@@ -257,7 +257,7 @@ Maya
 渲染
 ######
 
-.. note:: Katana USD 插件在版本 20.05 中从 USD 发行版中删除，转而使用 Foundry 支持的插件`托管在 GitHub 上 <https://github.com/TheFoundryVisionmongers/KatanaUsdPlugins>`_。本教程的这一部分未经过常规测试，但保留在此以供历史参考。
+.. note:: Katana USD 插件在版本 20.05 中从 USD 发行版中删除，转而使用 Foundry 支持的插件 `托管在 GitHub 上 <https://github.com/TheFoundryVisionmongers/KatanaUsdPlugins>`_。本教程的这一部分未经过常规测试，但保留在此以供历史参考。
 
 我们现在将在 :program:`Katana` 中渲染我们的镜头。在 endToEnd 教程目录的根目录中，运行：
 

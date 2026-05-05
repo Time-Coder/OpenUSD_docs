@@ -725,7 +725,7 @@ USD 中的纹理坐标方向
 粗糙度与光泽度
 #######################
 
-对于艺术家应该创作粗糙度还是光泽度，没有广泛的共识。粗糙度*通常*在金属工作流中使用，然而`Unity 在其金属和镜面工作流中都暴露光泽度（作为"Smoothness"）<https://docs.unity3d.com/Manual/StandardShaderMetallicVsSpecular.html>`_，Substance Painter 提供 Metal/Roughness 和 Specular/Glossiness 预览表面，而我们选择在 :usda:`UsdPreviewSurface` 中为金属度和镜面都暴露粗糙度。因此，当使用 :usda:`UsdPreviewSurface`作为可能在不同意系统之间的传输时，我们必须对为光泽度与粗糙度生成的纹理和默认值敏感。
+对于艺术家应该创作粗糙度还是光泽度，没有广泛的共识。粗糙度*通常*在金属工作流中使用，然而 `Unity 在其金属和镜面工作流中都暴露光泽度（作为"Smoothness"）<https://docs.unity3d.com/Manual/StandardShaderMetallicVsSpecular.html>`_，Substance Painter 提供 Metal/Roughness 和 Specular/Glossiness 预览表面，而我们选择在 :usda:`UsdPreviewSurface` 中为金属度和镜面都暴露粗糙度。因此，当使用 :usda:`UsdPreviewSurface`作为可能在不同意系统之间的传输时，我们必须对为光泽度与粗糙度生成的纹理和默认值敏感。
 
 幸运的是，两者之间的转换很容易：:math:`roughness = 1 - glossiness`。更幸运的是，:usda:`UsdUVTexture`上的*scale*和*bias*输入允许我们高效地编码此转换，无需额外节点或修改纹理。如果您有一个作为光泽度输入生成的纹理，那么只需设置：
 
