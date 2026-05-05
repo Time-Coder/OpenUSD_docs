@@ -52,7 +52,7 @@ USD 首页
       - `获取和构建 USD <https://github.com/PixarAnimationStudios/OpenUSD/blob/release/README.md#getting-and-building-the-code>`_
       - 源代码：`发布版 <https://github.com/PixarAnimationStudios/OpenUSD/tree/release>`_ (`更新日志 <https://github.com/PixarAnimationStudios/OpenUSD/blob/release/CHANGELOG.md#change-log>`__)
       - 源代码：`开发版 <https://github.com/PixarAnimationStudios/OpenUSD/tree/dev>`_ (`更新日志 <https://github.com/PixarAnimationStudios/OpenUSD/blob/dev/CHANGELOG.md#change-log>`__)
-      - :ref:`演示资产 <dl_downloads:Assets>`
+      - :ref:`演示资产 <dl_downloads:资产>`
 
     .. grid-item-card:: 
       :class-card: m-1
